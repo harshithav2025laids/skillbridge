@@ -1,13 +1,14 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function Login() {
 
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    username: "",
+    email: "",
     password: ""
   });
 
@@ -18,16 +19,29 @@ function Login() {
     });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
-    alert("Login Successfully");
+    try {
+      const response = await API.post("/api/user/login", formData);
 
-    console.log(formData);
+      if (response.data.success) {
 
-    navigate("/dashboard", {
-      state: formData
-    });
+        alert("Login Successfully");
+
+        console.log(response.data.student);
+
+        navigate("/dashboard", {
+          state: response.data.student
+        });
+
+      } else {
+        alert(response.data.message);
+      }
+
+    } catch (error) {
+      alert(error.response?.data?.message || "Login Failed");
+    }
   }
 
   return (
@@ -39,13 +53,13 @@ function Login() {
 
       <form onSubmit={handleSubmit}>
 
-        <label>Username</label>
+        <label>Email</label>
 
         <input
-          type="text"
-          name="username"
-          placeholder="Enter Username"
-          value={formData.username}
+          type="email"
+          name="email"
+          placeholder="Enter Email"
+          value={formData.email}
           onChange={handleChange}
           required
         />

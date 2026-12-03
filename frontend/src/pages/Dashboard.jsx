@@ -17,7 +17,7 @@ function Dashboard() {
       </h2>
 
       <p>
-        Your career journey starts here.
+        Your career journey starts here..
       </p>
 
       <h3>Student Dashboard</h3>

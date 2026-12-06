@@ -1,0 +1,40 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb;
+}
+
+.dashboard {
+  padding: 30px;
+}
+
+.dashboard h1 {
+  color: #243b64;
+}
+
+.dashboard h2 {
+  color: #333;
+}
+
+.dashboard-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.dashboard-card {
+  background-color: white;
+  padding: 25px;
+  width: 220px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard card link */
+
+.dashboard-link {
+  text-decoration: none;
+  color: inherit;
+}

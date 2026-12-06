@@ -1,4 +1,3 @@
-
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,26 +8,30 @@ function Register() {
 
     const navigate = useNavigate();
 
-    const { register, handleSubmit, formState: { errors } } = useForm({
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
         resolver: zodResolver(registerschema)
     });
 
     const onsubmit = async (data) => {
         try {
-            console.log(data);
-
-            const response = await API.post("/api/user/register", data);
+            const response = await API.post(
+                "/api/user/register",
+                data
+            );
 
             if (response.data.success === true) {
-                console.log("going to login page");
-                alert("Registration success");
-                navigate("/login");
+                alert("Registration successful");
+                navigate("/");
             } else {
                 alert(response.data.message);
             }
 
         } catch (error) {
-            console.log(error.response);
+            console.log(error);
             alert("Registration failed");
         }
     };
@@ -42,7 +45,7 @@ function Register() {
 
                 <input
                     type="text"
-                    placeholder="Enter your username"
+                    placeholder="Enter your name"
                     {...register("name")}
                 />
                 <p>{errors.name?.message}</p>
@@ -64,11 +67,15 @@ function Register() {
                 <input
                     type="number"
                     placeholder="Enter your age"
-                    {...register("age")}
+                    {...register("age", {
+                        valueAsNumber: true
+                    })}
                 />
                 <p>{errors.age?.message}</p>
 
-                <button type="submit">Register</button>
+                <button type="submit">
+                    Register
+                </button>
 
             </form>
         </div>

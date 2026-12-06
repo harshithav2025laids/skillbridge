@@ -5,7 +5,6 @@ const router = express.Router();
 const Student = require("../models/student");
 const bcrypt = require("bcryptjs");
 
-// STUDENT REGISTER
 router.post("/register", async (req, res) => {
     try {
         const { name, email, password, age } = req.body;
@@ -45,7 +44,6 @@ router.post("/register", async (req, res) => {
     }
 });
 
-// STUDENT LOGIN
 router.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;

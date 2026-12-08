@@ -7,6 +7,8 @@ const connectDB = require("./config/db");
 
 const userRoutes = require("./routes/userRoutes");
 const skillRoutes = require("./routes/skillRoutes");
+const learningProgressRoutes = require("./routes/learningProgressRoutes");
+const careerRoadmapRoutes = require("./routes/careerRoadmapRoutes");
 
 dotenv.config();
 
@@ -24,6 +26,8 @@ connectDB();
 
 app.use("/api/user", userRoutes);
 app.use("/api/skills", skillRoutes);
+app.use("/api/learning-progress", learningProgressRoutes);
+app.use("/api/career-roadmap", careerRoadmapRoutes);
 
 app.get("/", (req, res) => {
     res.send("SkillBridge Backend Server Running");

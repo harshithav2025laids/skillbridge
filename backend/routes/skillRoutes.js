@@ -5,7 +5,6 @@ const router = express.Router();
 const Skill = require("../models/skill");
 const Student = require("../models/student");
 
-// ADD SKILL
 router.post("/add", async (req, res) => {
     try {
         const { studentId, skill, level } = req.body;
@@ -44,7 +43,6 @@ router.post("/add", async (req, res) => {
 });
 
 
-// GET MY SKILLS
 router.get("/my-skills/:studentId", async (req, res) => {
     try {
         const studentId = req.params.studentId;
